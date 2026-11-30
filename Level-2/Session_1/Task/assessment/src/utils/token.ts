@@ -1,4 +1,6 @@
-import jsonwebtoken from "jsonwebtoken";
+import jsonwebtoken, { JwtPayload } from "jsonwebtoken";
+import jwt  from "jsonwebtoken";
+
 
 export interface TokenPayload {
   id: string;
@@ -8,11 +10,24 @@ export interface TokenPayload {
 
 export const generateToken = (payload: TokenPayload): string => {
   // TODO: jwt.sign with process.env.JWT_SECRET, expiresIn "1h"
-  throw new Error("Not implemented");
+  const token = jwt.sign(
+    payload,
+    process.env.JWT_SECRET!,
+    {
+      expiresIn : "1h"
+    }
+)
+  return token
 };
 
 export const verifyToken = (token: string): TokenPayload => {
   // TODO: jwt.verify with process.env.JWT_SECRET
   // TODO: throw if invalid/expired
-  throw new Error("Not implemented");
+  const decode = jwt.verify(
+    token,
+    process.env.JWT_SECRET!,
+
+  )as TokenPayload
+
+  return decode
 };
